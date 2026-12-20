@@ -1,0 +1,10 @@
+import fs from "fs";const N="VStack HStack ZStack Text Icon Path Circle Capsule RoundedRectangle Rectangle Spacer Button Dots Progress".split(" ");
+const mk=N.map(t=>(...a)=>{const p={},k=[];const add=x=>{if(x==null||x===false)return;if(Array.isArray(x))x.forEach(add);else if(typeof x==="object"&&!x.T)Object.assign(p,x);else k.push(x)};a.forEach(add);return{T:t,p,k}});
+const {w,B}=new Function(...N,"let widget;"+fs.readFileSync(new URL("../src/ship.js", import.meta.url),"utf8")+";return {w:widget,B:BEASTS}")(...mk);
+const c={now:Date.UTC(2026,11,20,12),timeZone:"Europe/Paris",family:"extraLarge",width:342,height:554,state:{found:[43,5],day:20807,pick:5,run:4,tale:0,show:0,rank:-1,page:0}}; // ancien état
+const J=()=>JSON.stringify(w.render(c)),n=x=>x&&x.T?1+x.k.reduce((s,y)=>s+n(y),0):0;
+const pg=()=>{const s=J();return s.includes("Découvrir l'")?"coffre":s.includes("Voir la fiche")?"ouverture":s.includes("Derniers drops")?"collection":/"see"|"sort"/.test(s)?"collection filtrée":"fiche "+(s.match(/"height":34,[^}]*},"k":\["([^"]+)"/)||[])[1]};
+const acts=()=>{const o={};const g=x=>{if(!x||!x.T)return;if(x.T==="Button")o[x.p.action]=(o[x.p.action]||0)+1;x.k.forEach(g)};g(w.render(c));return JSON.stringify(o)};
+const L=[],st=l=>L.push(l+" → "+pg()+" "+acts());st("ancien état");
+w.actions.album(c);st("Collection");w.actions.see(c,{i:43});st("vignette");w.actions.album(c);st("Collection");w.actions.sort(c,{k:4});st("Légendaire");w.actions.sort(c,{k:4});st("re-Légendaire");c.now+=59000;st("+59 s");c.now+=1000;st("+60 s");w.actions.album(c);w.actions.back(c);st("<");c.now+=864e5;st("demain");w.actions.open(c);st("ouvrir");w.actions.card(c);st("Voir la fiche");console.log(L.join("\n"));
+c.state.got=B.map((_,i)=>i);w.actions.album(c);let m=0,pages=new Set;for(const k of [-1,0,1,2,3,4]){c.state.rank=k;for(let p=0;p<8;p++){c.state.page=p;m=Math.max(m,n(w.render(c)))}}for(let p=-9;p<9;p++){c.state.rank=-1;c.state.page=p;pages.add((J().match(/\d\/7"/)||[])[0])}console.log("noeuds max",m,[...pages].join(" "));

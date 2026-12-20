@@ -1,0 +1,12 @@
+{
+  "name": "creature-du-jour",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 src/ship.py",
+    "test": "node tests/flow.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
