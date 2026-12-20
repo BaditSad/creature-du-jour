@@ -1,0 +1,6 @@
+import fs from "fs";process.env.TZ="Europe/Paris";const N="VStack HStack ZStack Text Icon Path Circle Capsule RoundedRectangle Rectangle Spacer Button Dots Progress".split(" ");
+const mk=N.map(t=>(...a)=>{const p={},k=[];const add=x=>{if(x==null||x===false)return;if(Array.isArray(x))x.forEach(add);else if(typeof x==="object"&&!x.T)Object.assign(p,x);else k.push(x)};a.forEach(add);return{T:t,p,k}});
+const {w,B}=new Function(...N,"let widget;"+fs.readFileSync(new URL("../src/ship.js", import.meta.url),"utf8")+";return {w:widget,B:BEASTS}")(...mk);
+const c={timeZone:"Europe/Paris",family:"extraLarge",width:342,height:554,now:Date.now(),state:{got:[]}};let mn=0,ms=0;const cnt=x=>x&&x.T?1+x.k.reduce((s,y)=>s+cnt(y),0):0,st=x=>{if(!x||!x.T)return;if(x.T==="Path")ms=Math.max(ms,x.p.d.length);x.k.forEach(st)};
+B.forEach((b,i)=>{for(const t of [500,3000]){c.state={got:[i],pal:i,due:c.now+9e6,show:c.now-t,won:0};const r=w.render(c);mn=Math.max(mn,cnt(r));st(r);if(/NaN|undefined/.test(JSON.stringify(r)))console.log("souci",b.name)}});
+console.log("éléments max",mn,"étapes par tracé max",ms);c.state={got:[]};w.actions.open(c);console.log(w.timeline(c).slice(0,3).map(x=>(x.at-c.now)/1000+" s").join(", "));

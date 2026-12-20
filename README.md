@@ -36,8 +36,8 @@
 ## :star2: About
 
 Créature du jour is a Home Screen and Lock Screen widget for the Claude app on iPhone. Two chests
-a day appear at random times. Opening one reveals a species never seen before, adds it to the collection and
-shows its card: depth, size, lifespan, diet, conservation status and a fun fact. A chest waits until it is
+a day appear at random times. Opening one reveals a species, adds it to the collection and shows its card: depth,
+size, lifespan, diet, conservation status and a fun fact. A chest waits until it is
 opened, but chests do not pile up.
 
 Every animal is drawn in code as flat vector shapes, with no image file. The whole widget, with its 200 species
@@ -46,10 +46,11 @@ and their drawings, fits in a single JavaScript file under 64 KB. The interface 
 ### :camera: Screenshots
 
 <div align="center">
-  <img src="screenshots/chest.png" alt="Closed chest" width="190" />
-  <img src="screenshots/reveal.png" alt="Legendary reveal" width="190" />
-  <img src="screenshots/card.png" alt="Species card" width="190" />
-  <img src="screenshots/shadows.png" alt="Collection filtered by rarity" width="190" />
+  <img src="screenshots/chest.png" alt="Closed chest" width="150" />
+  <img src="screenshots/opening.png" alt="Chest opening with a silhouette" width="150" />
+  <img src="screenshots/reveal.png" alt="Legendary reveal" width="150" />
+  <img src="screenshots/card.png" alt="Species card" width="150" />
+  <img src="screenshots/shadows.png" alt="Collection filtered by rarity" width="150" />
 </div>
 
 <br />
@@ -81,8 +82,10 @@ These pictures are rendered by a layout simulator with a sample collection, not 
 ### :dart: Features
 
 - Two chests a day at random times, one between 8 am and 2 pm and one between 4 pm and 10 pm
-- No duplicates until all 200 species are found, and no way to skip to another one
-- A different opening animation for each rarity level
+- Occasional duplicates, about 1 chest in 7 and never two in a row, counted on the card
+- No way to skip to another species
+- Opening in two steps: the lid flies off and a silhouette rises in the light, then the animal bursts out with rays
+  and confetti, stronger for each rarity level
 - Collection page with 5 progress rings, a filter by rarity and pagination
 - Missing species shown as shadows with a question mark
 - Trophies at 50, 100 and 200 species, and for each completed rarity
@@ -93,7 +96,7 @@ These pictures are rendered by a layout simulator with a sample collection, not 
 ### :gem: Rarity
 
 Rarity combines conservation status, depth and giant size. The drop rate applies while species of that level
-are left to find.
+are left to find. Duplicates follow the same rates.
 
 | Level | Species | Drop rate |
 | --- | --- | --- |
@@ -138,7 +141,8 @@ npm test
 ```
 
 The build stops being valid above 65,536 bytes, the limit for a widget. The tests play a full scenario
-(closed chest, opening, card, collection, filters and return) and simulate the chest times over a year.
+(closed chest, opening, card, collection, filters and return), simulate the chest times over a year and the
+duplicates over 40 full collections, and render the opening of all 200 species.
 
 ## :books: Data Sources
 
