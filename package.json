@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "python3 src/ship.py",
-    "test": "node tests/flow.mjs"
+    "test": "node tests/flow.mjs && node tests/drops.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.25.0"
