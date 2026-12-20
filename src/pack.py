@@ -4,8 +4,8 @@ Z="!#%&()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqr
 def lz(d,n): return lzma.compress(d,format=lzma.FORMAT_RAW,filters=[{'id':lzma.FILTER_LZMA1,'lc':0,'lp':0,'pb':0,'dict_size':1<<17,'nice_len':n,'mode':lzma.MODE_NORMAL,'mf':lzma.MF_BT4,'depth':3000}])
 H='''// TABLES COMPRIMÉES (LZMA, en entiers). unfold() rend le texte d'origine
 const Z91 = "%s", unfold = (chars, size, s) => {
-  let i = 0, v = 0, n = 0, range = 2 ** 32 - 1, code = 0, st = 0, a = 0, b = 0, c = 0, e = 0; const P = new Uint16Array(1600).fill(1024), o = [];
-  const byte = () => { if (n < 8) { v = v << 13 | Z91.indexOf(s[i]) * 91 + Z91.indexOf(s[i + 1]); i += 2; n += 13; } n -= 8; const r = v >> n; v &= (1 << n) - 1; return r; };
+  let i = 0, v = 0, n = 0, range = 2 ** 32 - 1, code = 0, st = 0, a = 0, b = 0, c = 0, e = 0; const P = new Uint16Array(1600).fill(1024), o = [], K = []; for (let j = 91; j--;) K[Z91.charCodeAt(j)] = j;
+  const byte = () => { if (n < 8) { v = v << 13 | K[s.charCodeAt(i)] * 91 + K[s.charCodeAt(i + 1)]; i += 2; n += 13; } n -= 8; const r = v >> n; v &= (1 << n) - 1; return r; };
   const norm = () => { if (range < 2 ** 24) { range *= 256; code = code * 256 + byte(); } };
   const bit = k => { norm(); const m = (range >>> 11) * P[k]; if (code < m) { range = m; P[k] += (2048 - P[k]) >> 5; return 0; } range -= m; code -= m; P[k] -= P[k] >> 5; return 1; };
   const tree = (k, bits) => { let m = 1; for (let j = bits; j--;) m = m * 2 + bit(k + m); return m - (1 << bits); };

@@ -47,10 +47,10 @@ and their drawings, fits in a single JavaScript file under 64 KB. The interface 
 
 <div align="center">
   <img src="screenshots/chest.png" alt="Closed chest" width="150" />
-  <img src="screenshots/opening.png" alt="Chest opening with a silhouette" width="150" />
+  <img src="screenshots/opening.png" alt="Chest opening with a question mark" width="150" />
   <img src="screenshots/reveal.png" alt="Legendary reveal" width="150" />
   <img src="screenshots/card.png" alt="Species card" width="150" />
-  <img src="screenshots/shadows.png" alt="Collection filtered by rarity" width="150" />
+  <img src="screenshots/missing.png" alt="Collection filtered by rarity" width="150" />
 </div>
 
 <br />
@@ -84,10 +84,10 @@ These pictures are rendered by a layout simulator with a sample collection, not 
 - Two chests a day at random times, one between 8 am and 2 pm and one between 4 pm and 10 pm
 - Occasional duplicates, about 1 chest in 7 and never two in a row, counted on the card
 - No way to skip to another species
-- Opening in two steps: the lid flies off and a silhouette rises in the light, then the animal bursts out with rays
+- Opening in two steps: the lid flies off and a question mark rises in the light, then the animal bursts out with rays
   and confetti, stronger for each rarity level
 - Collection page with 5 progress rings, a filter by rarity and pagination
-- Missing species shown as shadows with a question mark
+- Missing species shown as question marks in the color of their rarity
 - Trophies at 50, 100 and 200 species, and for each completed rarity
 - Streak of consecutive days
 - Background that follows the depth of the species and the time of day, with 6 patterns
