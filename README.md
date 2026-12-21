@@ -92,6 +92,9 @@ These pictures are rendered by a layout simulator with a sample collection, not 
 - Missing species shown as question marks
 - Trophies at 50, 100 and 200 species, and for each completed rarity
 - Clean style: no boxes, thin lines, rarity dots, glass panels and a glass Collection button
+- Solid white text everywhere, so iOS does not darken it in light mode
+- A round Lock Screen icon with the creature alone, and small, medium and large sizes with the name, rarity,
+  collection count and an open button
 - Background that follows the depth of the species and the time of day, with 6 patterns
 - Automatic return to the latest card after 1 minute without a tap
 
