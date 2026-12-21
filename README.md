@@ -36,7 +36,7 @@
 ## :star2: About
 
 Créature du jour is a Home Screen and Lock Screen widget for the Claude app on iPhone. After each chest is
-opened, the next one arrives after a random delay between 1 and 24 hours, shown by a countdown. Opening one reveals a species, adds it to the collection and shows its card: depth,
+opened, the next one arrives after a random delay between 1 and 12 hours, shown by a countdown. Opening one reveals a species, adds it to the collection and shows its card: depth,
 size, lifespan, diet, conservation status and a fun fact. A chest waits until it is
 opened, but chests do not pile up.
 
@@ -81,7 +81,7 @@ These pictures are rendered by a layout simulator with a sample collection, not 
 
 ### :dart: Features
 
-- A random delay between 1 and 24 hours before each chest, drawn on each iPhone, with a live countdown on the card
+- A random delay between 1 and 12 hours before each chest, drawn on each iPhone, with a live countdown on the card
   and on the Lock Screen
 - Occasional duplicates, about 1 chest in 7 and never two in a row, counted on the card
 - No way to skip to another species
