@@ -3,7 +3,7 @@
 
   <h1>Créature du jour</h1>
   <p>
-    iPhone widget that hides sea creatures in two surprise chests a day, with 200 species to collect
+    iPhone widget that hides sea creatures in chests on a surprise timer, with 200 species to collect
   </p>
 
 <p>
@@ -35,8 +35,8 @@
 
 ## :star2: About
 
-Créature du jour is a Home Screen and Lock Screen widget for the Claude app on iPhone. Two chests
-a day appear at random times. Opening one reveals a species, adds it to the collection and shows its card: depth,
+Créature du jour is a Home Screen and Lock Screen widget for the Claude app on iPhone. After each chest is
+opened, the next one arrives after a random delay between 1 and 24 hours, shown by a countdown. Opening one reveals a species, adds it to the collection and shows its card: depth,
 size, lifespan, diet, conservation status and a fun fact. A chest waits until it is
 opened, but chests do not pile up.
 
@@ -81,7 +81,8 @@ These pictures are rendered by a layout simulator with a sample collection, not 
 
 ### :dart: Features
 
-- Two chests a day at random times, one between 8 am and 2 pm and one between 4 pm and 10 pm
+- A random delay between 1 and 24 hours before each chest, drawn on each iPhone, with a live countdown on the card
+  and on the Lock Screen
 - Occasional duplicates, about 1 chest in 7 and never two in a row, counted on the card
 - No way to skip to another species
 - Opening in two steps: the lid flies off and a question mark rises in the light, then the animal bursts out with rays
@@ -141,7 +142,7 @@ npm test
 ```
 
 The build stops being valid above 65,536 bytes, the limit for a widget. The tests play a full scenario
-(closed chest, opening, card, collection, filters and return), simulate the chest times over a year and the
+(closed chest, opening, card, collection, filters and return), simulate the random delays and the
 duplicates over 40 full collections, and render the opening of all 200 species.
 
 ## :books: Data Sources
