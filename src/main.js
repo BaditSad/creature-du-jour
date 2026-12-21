@@ -89,7 +89,7 @@ const SOLO = ["card", "album", "back", "sort", "flip", "see"];
 
 widget = {
   layout: 2,
-  initialState: { got: [], won: 0, pal: 0, tale: 0, show: 0 },
+  initialState: { got: [78, 113, 118, 193], won: 0,   // Concombre de mer, Flétan, Congre, Balane : collection rendue après la remise à zéro du 21/12 pal: 0, tale: 0, show: 0 },
   actions: {
     open(ctx) { const s = ctx.state, { a, d } = view(ctx); s.got ??= []; if (!a.closed) return; s.pal = draw(s, seed(s, d)); s.due = nextDrop(ctx.now); s.row = s.won === d ? s.row || 1 : s.won === d - 1 ? (s.row || 1) + 1 : 1; s.won = d; s.show = ctx.now; s.tale = 0; s.twin = s.got.includes(s.pal); s.dup ??= {}; if (s.twin) s.dup[s.pal] = (s.dup[s.pal] || 1) + 1; else s.got.push(s.pal); },
     card({ state: s }) { s.show = 0; },
