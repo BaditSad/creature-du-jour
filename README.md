@@ -85,12 +85,13 @@ These pictures are rendered by a layout simulator with a sample collection, not 
   and on the Lock Screen
 - Occasional duplicates, about 1 chest in 7 and never two in a row, counted on the card
 - No way to skip to another species
+- A chest page with nothing but the chest: tap it to open
 - Opening in two steps: the lid flies off and a question mark rises in the light, then the animal bursts out with rays
   and confetti, stronger for each rarity level
 - Collection page with 5 progress rings, a filter by rarity and pagination
-- Missing species shown as question marks in the color of their rarity
+- Missing species shown as question marks
 - Trophies at 50, 100 and 200 species, and for each completed rarity
-- Streak of consecutive days
+- Clean style: no boxes, thin lines, rarity dots, glass panels and a glass Collection button
 - Background that follows the depth of the species and the time of day, with 6 patterns
 - Automatic return to the latest card after 1 minute without a tap
 
